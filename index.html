@@ -135,6 +135,7 @@ a.btn { text-decoration: none; color: var(--ink); display: inline-block; }
 .settings div { background: var(--bg); border-radius: 8px; padding: 6px 8px; }
 .settings dt { font-size: .75rem; color: var(--muted); }
 .settings dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.setgroup { margin: 6px 0 0; font-size: .95rem; }
 .thumbs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
 .thumbs button { flex: none; border: 1px solid var(--line); border-radius: 8px; padding: 0; overflow: hidden; background: var(--bg); }
 .thumbs img { display: block; height: 92px; width: auto; max-width: none; }
@@ -203,7 +204,7 @@ textarea.inp { min-height: 90px; resize: vertical; }
 <script>
 "use strict";
 // VERSION - bei jeder Aenderung erhoehen und in sw.js (CACHE) gleich nachziehen
-const APP_VERSION = "1.3";
+const APP_VERSION = "1.4";
 const STORE_KEY = "egs-ib-entwurf-v1";
 const FUSE_FACTOR = 10, U_NETZ = 400;
 
@@ -232,15 +233,16 @@ const SECTIONS = [
     T("pos8", "Backup", "Kabel vom Notabgang (Not-0-Netzschalter) HV am Anschluss „Backup“ angeschlossen.", ["wr_klemmen_pos8"]),
     T("pos9", "Dongle", "Patchkabel im Dongle, Dongle am Wechselrichter (COM) eingesteckt, andere Seite am Router (LAN).", ["wr_uebersicht", "dongle"]),
     T("drm", "EVU-Sperre (DRM-Port)",
-      "Nur wenn eine EVU-Sperre (Rundsteuerempfänger) angeschlossen wird – sonst „n.a.“. Ohne Anschluss am DRM-Port läuft der Wechselrichter normal.\n"
-      + "Variante 0/100 %: Öffner (NC) des Rundsteuerempfängers zwischen Pin 5 und Pin 6 (potentialfrei, keine Fremdspannung). Kontakt offen → WR schaltet ab (Anzeige „DRM Ctl Off“).\n"
-      + "Variante Stufen: Schliesser (NO) S1 – S4 auf Pin 1 – 4, gemeinsamer Pol Pin 7 (+12 V), Pin 5 + 6 brücken (Pflicht). Priorität S1 > S2 > S3 > S4. Kabel max. 15 m. Pin 8 (GND) nur bei mehreren WR verbinden.\n"
-      + "Danach DRM im WR einschalten (ab Werk AUS): SolisCloud → Anlage → WR-Seriennummer → „Inverter Control“ → Professional Setting → Function Setting: Zeile 16 „DRM“ EIN, Zeilen 17 – 21 Stufenwerte (0 / 30 / 60 / 100 %).\n"
-      + "Zum Schluss Schalttest: Kontakt öffnen bzw. Stufe schliessen und Reaktion des WR prüfen.",
+      "Nur wenn eine EVU-Sperre (Rundsteuerempfänger) angeschlossen wird – sonst „n.a.“.\nOhne Anschluss am DRM-Port läuft der Wechselrichter ganz normal.",
       ["wr_drm"], {
         warning: "Achtung: RJ45-Stecker am DRM-Port nach Code A (T568A) aufschalten – anders als beim Zähler (dort Code B)!",
-        settings: [["Pin 1 weiss-grün", "S1 → 0 %"], ["Pin 2 grün", "S2 → 30 %"], ["Pin 3 weiss-orange", "S3 → 60 %"], ["Pin 4 blau", "S4 → 100 %"],
-          ["Pin 5 weiss-blau", "REF GEN/0"], ["Pin 6 orange", "COM LOAD/0"], ["Pin 7 weiss-braun", "+12 V"], ["Pin 8 braun", "GND"]],
+        settings: [
+          ["#", "Variante 0/100 %  (nur Abschaltung)", "Öffner (NC) des Rundsteuerempfängers zwischen Pin 5 und Pin 6. Potentialfrei, keine Fremdspannung.\nKontakt offen → Wechselrichter schaltet ab (Anzeige „DRM Ctl Off“)."],
+          ["Pin 5 weiss-blau", "REF GEN/0"], ["Pin 6 orange", "COM LOAD/0"],
+          ["#", "Variante Stufen 0 / 30 / 60 / 100 %", "Schliesser (NO) S1 – S4 auf Pin 1 – 4, gemeinsamer Pol ist Pin 7. Pin 5 und 6 müssen gebrückt sein.\nPriorität S1 > S2 > S3 > S4. Kabel max. 15 m. Pin 8 nur bei mehreren Wechselrichtern verbinden."],
+          ["Pin 1 weiss-grün", "S1 → 0 %"], ["Pin 2 grün", "S2 → 30 %"], ["Pin 3 weiss-orange", "S3 → 60 %"], ["Pin 4 blau", "S4 → 100 %"],
+          ["Pin 5 + 6", "brücken"], ["Pin 7 weiss-braun", "+12 V"], ["Pin 8 braun", "GND"],
+          ["#", "Nach dem Anschluss (beide Varianten)", "1. DRM im Wechselrichter einschalten (ab Werk AUS):\n    SolisCloud → Anlage → WR-Seriennummer → „Inverter Control“ → Professional Setting → Function Setting\n    Zeile 16 „DRM“ auf EIN.\n2. Nur bei Stufen: Zeilen 17 – 21 Stufenwerte prüfen (0 / 30 / 60 / 100 %).\n3. Schalttest: Kontakt öffnen bzw. Stufe schliessen und Reaktion des Wechselrichters prüfen."]],
         fields: [{ id: "var", label: "Variante", choices: ["0/100 %", "Stufen 0/30/60/100 %"] }] })
   ]},
   { id: "wandler", title: "Stromwandler", short: "Wandler", items: [
@@ -420,9 +422,18 @@ function itemCard(it, nr) {
   if (it.hint) c.append(el("p", { class: "hint", text: it.hint }));
   if (it.warning) c.append(el("p", { class: "warnline", text: "⚠ " + it.warning }));
   if (it.settings) {
-    const dl = el("dl", { class: "settings" });
-    for (const [k, v] of it.settings) dl.append(el("div", {}, [el("dt", { text: k }), el("dd", { text: v })]));
-    c.append(dl);
+    // Zeile ["#", Ueberschrift, Text] beginnt eine eigene Gruppe (z. B. je DRM-Variante)
+    let dl = null;
+    for (const p of it.settings) {
+      if (p[0] === "#") {
+        dl = null;
+        c.append(el("h4", { class: "setgroup", text: p[1] }));
+        if (p[2]) c.append(el("p", { class: "hint", text: p[2] }));
+        continue;
+      }
+      if (!dl) { dl = el("dl", { class: "settings" }); c.append(dl); }
+      dl.append(el("div", {}, [el("dt", { text: p[0] }), el("dd", { text: p[1] })]));
+    }
   }
   if (it.images.length) {
     const th = el("div", { class: "thumbs" });
@@ -600,6 +611,26 @@ $("btnNew").addEventListener("click", async () => {
 });
 
 // ---------------- PDF ----------------
+// Einstellwerte fuers PDF: Gruppen als eigene Zeilen, nur die gewaehlte Variante, bei n.a. keine Gruppen (wie PC-Tool)
+function settingBlocks(it) {
+  const grouped = it.settings.some(p => p[0] === "#");
+  if (grouped && get(it.id + ".state") === "na") return [];
+  const key = get(it.id + ".var").trim().split(" ")[0];
+  const out = []; let head = "Einstellwerte", note = "", vals = [], skip = false;
+  const flush = () => {
+    if (!skip) {
+      if (vals.length) out.push(head + ":  " + vals.join("  ·  ")); else if (head !== "Einstellwerte") out.push(head);
+      if (note) out.push(...note.split("\n"));
+    }
+    vals = []; note = "";
+  };
+  for (const p of it.settings) {
+    if (p[0] === "#") { flush(); head = p[1]; note = p[2] || ""; skip = p[1].startsWith("Variante") && !!key && p[1].toLowerCase().indexOf(key.toLowerCase()) < 0; }
+    else vals.push(p[0] + " " + p[1]);
+  }
+  flush();
+  return out;
+}
 function pdfText(s) { return String(s || "").replace(/→/g, "->").replace(/[✓✕⚠↗]/g, "").replace(/≥/g, ">=").replace(/≤/g, "<=").replace(/√/g, "W").trim(); }
 async function toDataUrl(src) { const b = await (await fetch(src)).blob(); return new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); }); }
 function imgSize(src) { return new Promise(r => { const i = new Image(); i.onload = () => r([i.naturalWidth, i.naturalHeight]); i.onerror = () => r([4, 3]); i.src = src; }); }
@@ -673,7 +704,7 @@ async function buildPdf() {
       const lines = [];
       for (const para of it.hint.split("\n")) for (const l of wrap(para, 8.5, false, textW)) lines.push([l, GRAY, 8.5]);
       if (it.warning) for (const l of wrap(it.warning, 8.5, false, textW)) lines.push([l, FORE.fail, 8.5]);
-      if (it.settings) for (const l of wrap("Einstellwerte:  " + it.settings.map(p => p[0] + " " + p[1]).join("  ·  "), 8.5, false, textW)) lines.push([l, GRAY, 8.5]);
+      if (it.settings) for (const b of settingBlocks(it)) for (const l of wrap(b, 8.5, false, textW)) lines.push([l, GRAY, 8.5]);
       if (it.fields.length) {
         const vals = it.fields.map(f => { const v = get(it.id + "." + f.id).trim(); return f.label + ": " + (v ? v + (f.unit ? " " + f.unit : "") : "–"); }).join("    ");
         for (const l of wrap(vals, 9, false, textW)) lines.push([l, INK, 9]);
