@@ -203,7 +203,7 @@ textarea.inp { min-height: 90px; resize: vertical; }
 <script>
 "use strict";
 // VERSION - bei jeder Aenderung erhoehen und in sw.js (CACHE) gleich nachziehen
-const APP_VERSION = "1.1";
+const APP_VERSION = "1.2";
 const STORE_KEY = "egs-ib-entwurf-v1";
 const FUSE_FACTOR = 10, U_NETZ = 400;
 
@@ -230,7 +230,18 @@ const SECTIONS = [
     T("pos6", "Einbau Zähler / Wandler", "Einbau nach HAK oder Wandler von PV eingeschlauft. Zähler in UV/HV eingebaut."),
     T("pos7", "Generator", "Generatorkabel am Anschluss „SP“ angeschlossen, PE auf Erdungsschiene.", ["wr_klemmen_pos7"]),
     T("pos8", "Backup", "Kabel vom Notabgang (Not-0-Netzschalter) HV am Anschluss „Backup“ angeschlossen.", ["wr_klemmen_pos8"]),
-    T("pos9", "Dongle", "Patchkabel im Dongle, Dongle am Wechselrichter (COM) eingesteckt, andere Seite am Router (LAN).", ["wr_uebersicht", "dongle"])
+    T("pos9", "Dongle", "Patchkabel im Dongle, Dongle am Wechselrichter (COM) eingesteckt, andere Seite am Router (LAN).", ["wr_uebersicht", "dongle"]),
+    T("drm", "EVU-Sperre (DRM-Port)",
+      "Nur wenn eine EVU-Sperre (Rundsteuerempfänger) angeschlossen wird – sonst „n.a.“. Ohne Anschluss am DRM-Port läuft der Wechselrichter normal.\n"
+      + "Variante 0/100 %: Öffner (NC) des Rundsteuerempfängers zwischen Pin 5 und Pin 6 (potentialfrei, keine Fremdspannung). Kontakt offen → WR schaltet ab (Anzeige „DRM Ctl Off“).\n"
+      + "Variante Stufen: Schliesser (NO) S1 – S4 auf Pin 1 – 4, gemeinsamer Pol Pin 7 (+12 V), Pin 5 + 6 brücken (Pflicht). Priorität S1 > S2 > S3 > S4. Kabel max. 15 m. Pin 8 (GND) nur bei mehreren WR verbinden.\n"
+      + "Danach DRM im WR einschalten (ab Werk AUS): SolisCloud → Anlage → WR-Seriennummer → „Inverter Control“ → Professional Setting → Function Setting: Zeile 16 „DRM“ EIN, Zeilen 17 – 21 Stufenwerte (0 / 30 / 60 / 100 %).\n"
+      + "Zum Schluss Schalttest: Kontakt öffnen bzw. Stufe schliessen und Reaktion des WR prüfen.",
+      ["wr_drm"], {
+        warning: "Achtung: RJ45-Stecker am DRM-Port nach Code A (T568A) aufschalten – anders als beim Zähler (dort Code B)!",
+        settings: [["Pin 1 weiss-grün", "S1 → 0 %"], ["Pin 2 grün", "S2 → 30 %"], ["Pin 3 weiss-orange", "S3 → 60 %"], ["Pin 4 blau", "S4 → 100 %"],
+          ["Pin 5 weiss-blau", "REF GEN/0"], ["Pin 6 orange", "COM LOAD/0"], ["Pin 7 weiss-braun", "+12 V"], ["Pin 8 braun", "GND"]],
+        fields: [{ id: "var", label: "Variante", choices: ["0/100 %", "Stufen 0/30/60/100 %"] }] })
   ]},
   { id: "wandler", title: "Stromwandler", short: "Wandler", items: [
     T("ct_richtung", "Einbaurichtung", "Strom fliesst von P1 (K) nach P2 (L): P1 zum Netz, P2 zur Installation.", ["wandler_richtung"])
