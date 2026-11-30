@@ -15,6 +15,7 @@
 <body><title>EGS IB-Protokoll</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#E0601F">
+<meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
 <style>
@@ -37,25 +38,9 @@
   --f-head: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", system-ui, sans-serif;
   --f-body: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --r: 10px;
+  color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #151413; --card: #201E1C; --ink: #F1EEEA; --muted: #A59E97; --line: #35322F;
-    --accent: #FF7B3A; --accent-ink: #1A0E07; --accent-soft: #3A2318;
-    --ok: #74D39C; --ok-bg: #173826; --fail: #FF8D76; --fail-bg: #3D1C16;
-    --warn: #FFC861; --warn-bg: #3A2B0D; --na: #B4AEA8; --na-bg: #2B2926;
-    --field: #191817; --shade: rgba(0, 0, 0, .9);
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #151413; --card: #201E1C; --ink: #F1EEEA; --muted: #A59E97; --line: #35322F;
-  --accent: #FF7B3A; --accent-ink: #1A0E07; --accent-soft: #3A2318;
-  --ok: #74D39C; --ok-bg: #173826; --fail: #FF8D76; --fail-bg: #3D1C16;
-  --warn: #FFC861; --warn-bg: #3A2B0D; --na: #B4AEA8; --na-bg: #2B2926;
-  --field: #191817; --shade: rgba(0, 0, 0, .9);
-  color-scheme: dark;
-}
+/* 30.11.2026: immer hell (Wunsch User) - kein Dunkelmodus mehr */
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }   /* auch ausserhalb der Vorschau (GitHub Pages) */
 body { background: var(--bg); color: var(--ink); font: 16px/1.45 var(--f-body); }
@@ -190,7 +175,7 @@ textarea.inp { min-height: 90px; resize: vertical; }
     <button class="act" id="btnNew" type="button">Neu</button>
     <button class="act" id="btnOpen" type="button">Öffnen</button>
     <button class="act" id="btnSave" type="button">Speichern</button>
-    <button class="act primary" id="btnPdf" type="button">PDF</button>
+    <button class="act" id="btnPdf" type="button">PDF</button>
   </div>
   <nav class="jump" id="jump" aria-label="Abschnitte"></nav>
 </header>
@@ -209,7 +194,7 @@ textarea.inp { min-height: 90px; resize: vertical; }
 <script>
 "use strict";
 // VERSION - bei jeder Aenderung erhoehen und in sw.js (CACHE) gleich nachziehen
-const APP_VERSION = "1.6";
+const APP_VERSION = "1.7";
 const STORE_KEY = "egs-ib-entwurf-v1";
 const FUSE_FACTOR = 10, U_NETZ = 400;
 
