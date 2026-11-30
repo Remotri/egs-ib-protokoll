@@ -1,7 +1,7 @@
 // Offline-Speicher der EGS-IB-App. Bei JEDER neuen Version CACHE hochzaehlen (gleich wie APP_VERSION in index.html),
 // dann laden die Handys beim naechsten Oeffnen mit Empfang die neuen Dateien.
-const CACHE = "egs-ib-1.2";
-const IMAGES = ["acrel_addr", "acrel_ct", "acrel_pass", "acrel_save", "aerosol", "batt_ein", "batt_stecker", "bms_a5b5", "dongle",
+const CACHE = "egs-ib-1.3";
+const IMAGES = ["acrel_addr", "acrel_klemmen", "eastron_bus", "eastron_ct", "eastron_spannung", "netz_fertig", "acrel_ct", "acrel_pass", "acrel_save", "aerosol", "batt_ein", "batt_stecker", "bms_a5b5", "dongle",
   "eastron", "logo", "meter_pinout", "netz", "pe_grid", "potausgleich", "router_wan", "schrank", "wandler_richtung",
   "wr_klemmen_pos4", "wr_klemmen_pos7", "wr_klemmen_pos8", "wr_drm", "wr_ports", "wr_uebersicht", "wr_uebersicht_ohne"];
 const SHELL = ["./", "index.html", "manifest.webmanifest", "img/icon-192.png", "img/icon-512.png", "img/apple-touch-icon.png",

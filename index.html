@@ -203,7 +203,7 @@ textarea.inp { min-height: 90px; resize: vertical; }
 <script>
 "use strict";
 // VERSION - bei jeder Aenderung erhoehen und in sw.js (CACHE) gleich nachziehen
-const APP_VERSION = "1.2";
+const APP_VERSION = "1.3";
 const STORE_KEY = "egs-ib-entwurf-v1";
 const FUSE_FACTOR = 10, U_NETZ = 400;
 
@@ -219,15 +219,15 @@ const HEAD = [
 const T = (id, title, hint, images, extra) => Object.assign({ id, title, hint, images: images || [], fields: [] }, extra || {});
 const SECTIONS = [
   { id: "anschluesse", title: "Anschlüsse & Verkabelung", short: "Anschlüsse", items: [
-    T("pos1", "Netzanschluss", "Netzkabel L1, L2, L3, N und PE an den AC-Klemmen angeschlossen.", ["netz"]),
+    T("pos1", "Netzanschluss", "Netzkabel L1, L2, L3, N und PE an den AC-Klemmen angeschlossen.", ["netz", "netz_fertig"]),
     T("pos2", "Router – Internet", "Internet-Kabel (LAN vom Kunden) am Router zuhinterst bei WAN eingesteckt.", ["router_wan", "schrank"]),
     T("pos3", "Potenzialausgleich Batterie", "Potausgleich hinten an der Batterie angeschlossen. Zweiter Potausgleich an PE-Klemme Wechselrichter.", ["potausgleich"]),
     T("pos4", "Potenzialausgleich Wechselrichter", "Potleitung vom Potenzialausgleich Batterie (Punkt 3) auf Erdungsschiene. Zusätzlich 16 mm² von Erdungsschiene auf PE-Klemme Backup.", ["wr_klemmen_pos4", "wr_uebersicht_ohne"]),
     T("pe_grid", "PE-Verbindung PE-Schiene – PE Grid", "PE-Verbindung 16 mm² zwischen PE-Schiene und PE Grid erstellt (im Bild grün markiert).", ["pe_grid"]),
-    T("pos5a", "Bus Bilanzzähler (Acrel) → BMS", "Buskabel am Netz-/Bilanzzähler (Acrel) auf Klemme 21 / 22, am BMS auf Klemme A5 / B5 angeschlossen. Zweiter Pfeil (unten): Eastron-Zähler durchgeklemmt (G51 2x2 zum Zählereingang Wechselrichter).", ["bms_a5b5"]),
-    T("pos5b", "Zählereingang Wechselrichter (Eastron)", "G51 2x2 zum Wechselrichter durchgeklemmt, RJ45-Feldstecker (weiss/orange = A, orange = B) am Port „METER“.", ["wr_ports", "meter_pinout"],
+    T("pos5a", "Bus Bilanzzähler (Acrel) → BMS", "Buskabel am Netz-/Bilanzzähler (Acrel) auf Klemme 21 / 22, am BMS auf Klemme A5 / B5 angeschlossen. Zweiter Pfeil (unten): Eastron-Zähler durchgeklemmt (G51 2x2 zum Zählereingang Wechselrichter).", ["bms_a5b5", "acrel_klemmen"]),
+    T("pos5b", "Zählereingang Wechselrichter (Eastron)", "G51 2x2 zum Wechselrichter durchgeklemmt, RJ45-Feldstecker (weiss/orange = A, orange = B) am Port „METER“.", ["wr_ports", "meter_pinout", "eastron_bus"],
       { warning: "Achtung: RJ45-Stecker nach Code B (T568B) aufschalten – nicht nach Code A!" }),
-    T("pos6", "Einbau Zähler / Wandler", "Einbau nach HAK oder Wandler von PV eingeschlauft. Zähler in UV/HV eingebaut."),
+    T("pos6", "Einbau Zähler / Wandler", "Einbau nach HAK oder Wandler von PV eingeschlauft. Zähler in UV/HV eingebaut.", ["eastron_spannung", "eastron_ct"]),
     T("pos7", "Generator", "Generatorkabel am Anschluss „SP“ angeschlossen, PE auf Erdungsschiene.", ["wr_klemmen_pos7"]),
     T("pos8", "Backup", "Kabel vom Notabgang (Not-0-Netzschalter) HV am Anschluss „Backup“ angeschlossen.", ["wr_klemmen_pos8"]),
     T("pos9", "Dongle", "Patchkabel im Dongle, Dongle am Wechselrichter (COM) eingesteckt, andere Seite am Router (LAN).", ["wr_uebersicht", "dongle"]),
@@ -255,7 +255,7 @@ const SECTIONS = [
         fields: [{ id: "ct", label: "Wandler", ph: "z. B. 100/5" }, { id: "ctrate", label: "Ct1 am Zähler einstellen", computed: v => ctRate(v("ct"), 4) }] }),
     T("z_acrel", "Netz-/Bilanzzähler – Acrel ADL400",
       "1.  Enter lang drücken, Passwort 0001 eingeben.\n2.  Werte gemäss Tabelle einstellen, CT siehe Feld unten. Sonst nichts verändern.\n3.  Am Schluss Enter lang drücken, bis „save“ erscheint, mit „yes“ bestätigen.",
-      ["acrel_pass", "acrel_ct", "acrel_addr", "acrel_save", "bms_a5b5"], {
+      ["acrel_pass", "acrel_ct", "acrel_addr", "acrel_save", "acrel_klemmen", "bms_a5b5"], {
         settings: [["CT", "Primärstrom / 5"], ["Adresse", "1"], ["Bus am Zähler", "Klemme 21 / 22"], ["Bus am BMS", "A5 / B5"]],
         fields: [{ id: "ct", label: "Wandler", ph: "z. B. 100/5" }, { id: "ctrate", label: "CT am Zähler einstellen", computed: v => ctRate(v("ct"), 0) }] })
   ]},
