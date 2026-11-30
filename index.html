@@ -204,7 +204,7 @@ textarea.inp { min-height: 90px; resize: vertical; }
 <script>
 "use strict";
 // VERSION - bei jeder Aenderung erhoehen und in sw.js (CACHE) gleich nachziehen
-const APP_VERSION = "1.4";
+const APP_VERSION = "1.5";
 const STORE_KEY = "egs-ib-entwurf-v1";
 const FUSE_FACTOR = 10, U_NETZ = 400;
 
@@ -234,7 +234,7 @@ const SECTIONS = [
     T("pos9", "Dongle", "Patchkabel im Dongle, Dongle am Wechselrichter (COM) eingesteckt, andere Seite am Router (LAN).", ["wr_uebersicht", "dongle"]),
     T("drm", "EVU-Sperre (DRM-Port)",
       "Nur wenn eine EVU-Sperre (Rundsteuerempfänger) angeschlossen wird – sonst „n.a.“.\nOhne Anschluss am DRM-Port läuft der Wechselrichter ganz normal.",
-      ["wr_drm"], {
+      ["wr_drm", "drm_schema_0100", "drm_schema_stufen"], {
         warning: "Achtung: RJ45-Stecker am DRM-Port nach Code A (T568A) aufschalten – anders als beim Zähler (dort Code B)!",
         settings: [
           ["#", "Variante 0/100 %  (nur Abschaltung)", "Öffner (NC) des Rundsteuerempfängers zwischen Pin 5 und Pin 6. Potentialfrei, keine Fremdspannung.\nKontakt offen → Wechselrichter schaltet ab (Anzeige „DRM Ctl Off“)."],
