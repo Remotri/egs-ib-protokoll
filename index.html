@@ -194,7 +194,7 @@ textarea.inp { min-height: 90px; resize: vertical; }
 <script>
 "use strict";
 // VERSION - bei jeder Aenderung erhoehen und in sw.js (CACHE) gleich nachziehen
-const APP_VERSION = "1.8";
+const APP_VERSION = "1.9";
 const STORE_KEY = "egs-ib-entwurf-v1";
 const FUSE_FACTOR = 10, U_NETZ = 400;
 
@@ -233,11 +233,11 @@ const SECTIONS = [
         settings: [
           ["#", "Anschluss", "Öffner (NC) des Rundsteuerempfängers zwischen Pin 5 und Pin 6. Potentialfrei, keine Fremdspannung.\nKontakt offen → Wechselrichter schaltet ab (Anzeige „DRM Ctl Off“).", "0/100 %"],
           ["Pin 5 weiss-blau", "REF GEN/0"], ["Pin 6 orange", "COM LOAD/0"],
-          ["#", "Nach dem Anschluss", "1. DRM im Wechselrichter einschalten (ab Werk AUS):\n    SolisCloud → Anlage → WR-Seriennummer → „Inverter Control“ → Professional Setting → Function Setting\n    Zeile 16 „DRM“ auf EIN.\n2. Schalttest: Kontakt öffnen → Wechselrichter schaltet ab. Kontakt schliessen → läuft wieder.", "0/100 %"],
+          ["#", "Nach dem Anschluss", "1. DRM im Wechselrichter einschalten (ab Werk Off):\n    SolisCloud → Anlage → WR-Seriennummer → „Wechselrichtersteuerung“ → Professionelle Einstellung → Funktion Einstellung → Funktion Einstellung → „DRM-Schalter“ auf On.\n2. Schalttest: Kontakt öffnen → Wechselrichter schaltet ab. Kontakt schliessen → läuft wieder.", "0/100 %"],
           ["#", "Anschluss", "Schliesser (NO) S1 – S4 auf Pin 1 – 4, gemeinsamer Pol ist Pin 7. Pin 5 und 6 müssen gebrückt sein.\nPriorität S1 > S2 > S3 > S4. Kabel max. 15 m. Pin 8 nur bei mehreren Wechselrichtern verbinden.", "Stufen 0/30/60/100 %"],
           ["Pin 1 weiss-grün", "S1 → 0 %"], ["Pin 2 grün", "S2 → 30 %"], ["Pin 3 weiss-orange", "S3 → 60 %"], ["Pin 4 blau", "S4 → 100 %"],
           ["Pin 5 + 6", "brücken"], ["Pin 7 weiss-braun", "+12 V"], ["Pin 8 braun", "GND"],
-          ["#", "Nach dem Anschluss", "1. DRM im Wechselrichter einschalten (ab Werk AUS):\n    SolisCloud → Anlage → WR-Seriennummer → „Inverter Control“ → Professional Setting → Function Setting\n    Zeile 16 „DRM“ auf EIN.\n2. Zeilen 17 – 21: Stufenwerte prüfen (0 / 30 / 60 / 100 %).\n3. Schalttest: jede Stufe einzeln schliessen und Leistungsbegrenzung prüfen.", "Stufen 0/30/60/100 %"]],
+          ["#", "Nach dem Anschluss", "1. DRM im Wechselrichter einschalten (ab Werk Off):\n    SolisCloud → Anlage → WR-Seriennummer → „Wechselrichtersteuerung“ → Professionelle Einstellung → Funktion Einstellung → Funktion Einstellung → „DRM-Schalter“ auf On.\n2. Stufenwerte prüfen (0 / 30 / 60 / 100 %) – erscheinen evtl. erst, wenn der DRM-Schalter auf On steht.\n3. Schalttest: jede Stufe einzeln schliessen und Leistungsbegrenzung prüfen.", "Stufen 0/30/60/100 %"]],
         fields: [{ id: "var", label: "Variante", choices: ["Keine EVU-Sperre", "0/100 %", "Stufen 0/30/60/100 %"] }] })
   ]},
   { id: "wandler", title: "Stromwandler", short: "Wandler", items: [
