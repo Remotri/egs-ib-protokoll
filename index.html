@@ -194,7 +194,7 @@ textarea.inp { min-height: 90px; resize: vertical; }
 <script>
 "use strict";
 // VERSION - bei jeder Aenderung erhoehen und in sw.js (CACHE) gleich nachziehen
-const APP_VERSION = "1.9";
+const APP_VERSION = "2.0";
 const STORE_KEY = "egs-ib-entwurf-v1";
 const FUSE_FACTOR = 10, U_NETZ = 400;
 
@@ -222,23 +222,22 @@ const SECTIONS = [
     T("pos7", "Generator", "Generatorkabel am Anschluss „SP“ angeschlossen, PE auf Erdungsschiene.", ["wr_klemmen_pos7"]),
     T("pos8", "Backup", "Kabel vom Notabgang (Not-0-Netzschalter) HV am Anschluss „Backup“ angeschlossen.", ["wr_klemmen_pos8"]),
     T("pos9", "Dongle", "Patchkabel im Dongle, Dongle am Wechselrichter (COM) eingesteckt, andere Seite am Router (LAN).", ["wr_uebersicht", "dongle"]),
-    // 30.11.2026: zuerst Variante waehlen (keine / 0-100 / Stufen), danach nur die passenden Angaben (wie PC-Tool)
+    // 03.12.2026: nur "Keine EVU-Sperre" oder "EVU-Sperre (Stufen)" (wie PC-Tool). Nur Sperre ohne Stufen -> Kontakt gemaess Stufe 0.
     T("drm", "EVU-Sperre (DRM-Port)",
       "Ohne Anschluss am DRM-Port läuft der Wechselrichter ganz normal.",
       ["wr_drm"], {
         warning: "Achtung: RJ45-Stecker am DRM-Port nach Code A (T568A) aufschalten – anders als beim Zähler (dort Code B)!",
         varField: "var", varNone: "Keine EVU-Sperre",
-        varHint: { "Keine EVU-Sperre": "Nichts am DRM-Port anschliessen – nichts weiter zu tun. Der Punkt ist damit erledigt." },
-        varImages: { "0/100 %": ["drm_schema_0100"], "Stufen 0/30/60/100 %": ["drm_schema_stufen"] },
+        varHint: { "Keine EVU-Sperre": "Nichts am DRM-Port anschliessen – nichts weiter zu tun. Der Punkt ist damit erledigt.",
+                   "EVU-Sperre (Stufen)": "Bei aktiver Sperre lädt die PV weiterhin die Batterie – der Strom für das Haus wird vom Netz bezogen." },
+        varImages: { "EVU-Sperre (Stufen)": ["drm_schema_stufen"] },
         settings: [
-          ["#", "Anschluss", "Öffner (NC) des Rundsteuerempfängers zwischen Pin 5 und Pin 6. Potentialfrei, keine Fremdspannung.\nKontakt offen → Wechselrichter schaltet ab (Anzeige „DRM Ctl Off“).", "0/100 %"],
-          ["Pin 5 weiss-blau", "REF GEN/0"], ["Pin 6 orange", "COM LOAD/0"],
-          ["#", "Nach dem Anschluss", "1. DRM im Wechselrichter einschalten (ab Werk Off):\n    SolisCloud → Anlage → WR-Seriennummer → „Wechselrichtersteuerung“ → Professionelle Einstellung → Funktion Einstellung → Funktion Einstellung → „DRM-Schalter“ auf On.\n2. Schalttest: Kontakt öffnen → Wechselrichter schaltet ab. Kontakt schliessen → läuft wieder.", "0/100 %"],
-          ["#", "Anschluss", "Schliesser (NO) S1 – S4 auf Pin 1 – 4, gemeinsamer Pol ist Pin 7. Pin 5 und 6 müssen gebrückt sein.\nPriorität S1 > S2 > S3 > S4. Kabel max. 15 m. Pin 8 nur bei mehreren Wechselrichtern verbinden.", "Stufen 0/30/60/100 %"],
+          ["#", "Anschluss", "Schliesser (NO) des Rundsteuerempfängers auf Pin 1 – 4, gemeinsamer Pol ist Pin 7. Pin 5 und 6 müssen gebrückt sein.\nSperrt das EVU nur (ohne Stufen): Kontakt gemäss Stufe 0 anschliessen = Pin 1 (S1) und Pin 7.\nMit Stufen: S1 – S4 gemäss Tabelle. Priorität S1 > S2 > S3 > S4. Kabel max. 15 m. Pin 8 nur bei mehreren Wechselrichtern verbinden.", "EVU-Sperre (Stufen)"],
           ["Pin 1 weiss-grün", "S1 → 0 %"], ["Pin 2 grün", "S2 → 30 %"], ["Pin 3 weiss-orange", "S3 → 60 %"], ["Pin 4 blau", "S4 → 100 %"],
           ["Pin 5 + 6", "brücken"], ["Pin 7 weiss-braun", "+12 V"], ["Pin 8 braun", "GND"],
-          ["#", "Nach dem Anschluss", "1. DRM im Wechselrichter einschalten (ab Werk Off):\n    SolisCloud → Anlage → WR-Seriennummer → „Wechselrichtersteuerung“ → Professionelle Einstellung → Funktion Einstellung → Funktion Einstellung → „DRM-Schalter“ auf On.\n2. Stufenwerte prüfen (0 / 30 / 60 / 100 %) – erscheinen evtl. erst, wenn der DRM-Schalter auf On steht.\n3. Schalttest: jede Stufe einzeln schliessen und Leistungsbegrenzung prüfen.", "Stufen 0/30/60/100 %"]],
-        fields: [{ id: "var", label: "Variante", choices: ["Keine EVU-Sperre", "0/100 %", "Stufen 0/30/60/100 %"] }] })
+          ["#", "Bei aktiver Sperre", "Die PV lädt weiterhin die Batterie. Es wird nicht ins Netz eingespeist – der Strom für das Haus wird vom Netz bezogen.", "EVU-Sperre (Stufen)"],
+          ["#", "Nach dem Anschluss", "1. DRM im Wechselrichter einschalten (ab Werk Off):\n    SolisCloud → Anlage → WR-Seriennummer → „Wechselrichtersteuerung“ → Professionelle Einstellung → Funktion Einstellung → Funktion Einstellung → „DRM-Schalter“ auf On.\n2. Stufenwerte prüfen (0 / 30 / 60 %) – erscheinen evtl. erst, wenn der DRM-Schalter auf On steht.\n3. Schalttest: Stufe 0 schliessen → keine Einspeisung mehr; übrige Stufen einzeln schliessen und Begrenzung prüfen.", "EVU-Sperre (Stufen)"]],
+        fields: [{ id: "var", label: "Variante", choices: ["Keine EVU-Sperre", "EVU-Sperre (Stufen)"] }] })
   ]},
   { id: "wandler", title: "Stromwandler", short: "Wandler", items: [
     T("ct_richtung", "Einbaurichtung", "Strom fliesst von P1 (K) nach P2 (L): P1 zum Netz, P2 zur Installation.", ["wandler_richtung"])
